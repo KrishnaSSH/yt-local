@@ -296,6 +296,17 @@ Archive: https://archive.ph/OZQbN''',
         'category': 'interface',
     }),
 
+    ('language', {
+        'type': str,
+        'default': 'en',
+        'comment': 'Interface language',
+        'options': [
+            ('en', 'English'),
+            ('es', 'Español'),
+        ],
+        'category': 'interface',
+    }),
+
     ('embed_page_mode', {
         'type': bool,
         'label': 'Enable embed page',
@@ -327,6 +338,15 @@ Archive: https://archive.ph/OZQbN''',
         'default': False,
         'comment': '''Save all responses from youtube for debugging''',
         'hidden': True,
+    }),
+
+    ('ytdlp_enabled', {
+        'type': bool,
+        'default': True,
+        'comment': '''Enable yt-dlp integration for multi-language audio and subtitles''',
+        'hidden': False,
+        'label': 'Enable yt-dlp integration',
+        'category': 'playback',
     }),
 
     ('settings_version', {
