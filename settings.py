@@ -340,15 +340,6 @@ Archive: https://archive.ph/OZQbN''',
         'hidden': True,
     }),
 
-    ('ytdlp_enabled', {
-        'type': bool,
-        'default': True,
-        'comment': '''Enable yt-dlp integration for multi-language audio and subtitles''',
-        'hidden': False,
-        'label': 'Enable yt-dlp integration',
-        'category': 'playback',
-    }),
-
     ('settings_version', {
         'type': int,
         'default': 6,
@@ -359,7 +350,8 @@ Archive: https://archive.ph/OZQbN''',
 
 program_directory = os.path.dirname(os.path.realpath(__file__))
 acceptable_targets = SETTINGS_INFO.keys() | {
-    'enable_comments', 'enable_related_videos', 'preferred_video_codec'
+    'enable_comments', 'enable_related_videos', 'preferred_video_codec',
+    'ytdlp_enabled',
 }
 
 
