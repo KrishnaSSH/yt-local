@@ -453,8 +453,7 @@ else:
     print("Running in non-portable mode")
     settings_dir = os.path.expanduser(os.path.normpath("~/.yt-local"))
     data_dir = os.path.expanduser(os.path.normpath("~/.yt-local/data"))
-    if not os.path.exists(settings_dir):
-        os.makedirs(settings_dir)
+    os.makedirs(settings_dir, exist_ok=True)
 
 settings_file_path = os.path.join(settings_dir, 'settings.txt')
 

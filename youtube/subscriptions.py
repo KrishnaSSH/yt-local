@@ -30,8 +30,7 @@ database_path = os.path.join(settings.data_dir, "subscriptions.sqlite")
 
 
 def open_database():
-    if not os.path.exists(settings.data_dir):
-        os.makedirs(settings.data_dir)
+    os.makedirs(settings.data_dir, exist_ok=True)
     connection = sqlite3.connect(database_path, check_same_thread=False)
 
     try:
