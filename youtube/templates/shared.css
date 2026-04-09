@@ -3,3 +3,35 @@ html {
     background: var(--background);
     color: var(--text);
 }
+
+.form {
+    position: relative;
+}
+
+.search-suggestions {
+    position: absolute;
+    z-index: 20;
+    background: var(--background);
+    border: 1px solid var(--border-bg, #444);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.search-suggestions[hidden] {
+    display: none;
+}
+
+.search-suggestion {
+    padding: 6px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-suggestion:hover,
+.search-suggestion.is-active {
+    background: var(--secondary-background, rgba(0, 0, 0, 0.08));
+}

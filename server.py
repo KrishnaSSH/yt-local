@@ -20,6 +20,7 @@ import subprocess
 import re
 import sys
 import time
+import signal
 
 
 def youtu_be(env, start_response):
@@ -288,7 +289,20 @@ if __name__ == '__main__':
     print('  - For maximum privacy: Use Tor + No cookies')
     print('')
 
-    server.serve_forever()
+    def handle_shutdown(signum, frame):
+        print('\nShutting down...')
+        try:
+            server.stop(timeout=1)
+        finally:
+            raise SystemExit(0)
+
+    signal.signal(signal.SIGINT, handle_shutdown)
+    signal.signal(signal.SIGTERM, handle_shutdown)
+
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        handle_shutdown(signal.SIGINT, None)
 
 # for uwsgi, gunicorn, etc.
 application = site_dispatch

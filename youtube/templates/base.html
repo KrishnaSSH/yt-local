@@ -39,10 +39,10 @@
             <nav class="home">
                 <a href="/youtube.com" id="home-link">YT Local</a>
             </nav>
-            <form class="form" id="site-search" action="/youtube.com/results">
-                <input type="search" name="search_query" class="search-box" value="{{ search_box_value }}" list="search-suggestions"
+            <form class="form" id="site-search" action="/youtube.com/results" autocomplete="off">
+                <input type="search" name="search_query" class="search-box" value="{{ search_box_value }}" autocomplete="off" autocapitalize="off" spellcheck="false"
                        {{ "autofocus" if (request.path in ("/", "/results") or error_message) else "" }} required placeholder="{{ _('Type to search...') }}">
-                <datalist id="search-suggestions"></datalist>
+                <div class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Search suggestions" hidden></div>
                 <button type="submit" value="Search" class="search-button">{{ _('Search') }}</button>
                 <!-- options -->
                 <div class="dropdown">
