@@ -118,3 +118,27 @@ def get_search_engine_xml():
             b'$main_url', str(main_url).encode()
         )
         return flask.Response(content, mimetype='application/xml')
+
+
+@yt_app.route('/suggest')
+def get_search_suggestions():
+    query = request.args.get('search_query') or request.args.get('query') or ''
+    query = query.strip()
+    if not query:
+        return flask.jsonify({'query': query, 'suggestions': []})
+
+    url = "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=" + urllib.parse.quote_plus(query)
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 6.1; Win64; x64)',
+        'Accept': 'application/json',
+    }
+
+    try:
+        content = util.fetch_url(url, headers=headers, report_text="Got search suggestions", debug_name='search_suggestions')
+        data = json.loads(content)
+        suggestions = []
+        if isinstance(data, list) and len(data) > 1 and isinstance(data[1], list):
+            suggestions = [s for s in data[1] if isinstance(s, str)]
+        return flask.jsonify({'query': query, 'suggestions': suggestions[:10]})
+    except Exception:
+        return flask.jsonify({'query': query, 'suggestions': []})

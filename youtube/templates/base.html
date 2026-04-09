@@ -40,8 +40,9 @@
                 <a href="/youtube.com" id="home-link">YT Local</a>
             </nav>
             <form class="form" id="site-search" action="/youtube.com/results">
-                <input type="search" name="search_query" class="search-box" value="{{ search_box_value }}"
+                <input type="search" name="search_query" class="search-box" value="{{ search_box_value }}" list="search-suggestions"
                        {{ "autofocus" if (request.path in ("/", "/results") or error_message) else "" }} required placeholder="{{ _('Type to search...') }}">
+                <datalist id="search-suggestions"></datalist>
                 <button type="submit" value="Search" class="search-button">{{ _('Search') }}</button>
                 <!-- options -->
                 <div class="dropdown">
@@ -180,6 +181,7 @@
                 <a href="/youtube.com/licenses" data-jslicense="1" rel="noopener noreferrer" target="_blank">JavaScript licenses</a>
             </div>
         </footer>
+        <script src="/youtube.com/static/js/search-suggestions.js"></script>
     </body>
 
 </html>
