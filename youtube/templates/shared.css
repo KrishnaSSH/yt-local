@@ -8,6 +8,36 @@ html {
     position: relative;
 }
 
+.site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.site-brand {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.site-links a {
+    text-decoration: none;
+}
+
+.site-links a.is-active {
+    text-decoration: underline;
+    font-weight: 600;
+}
+
 .search-suggestions {
     position: absolute;
     z-index: 20;

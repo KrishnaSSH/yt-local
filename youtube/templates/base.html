@@ -36,8 +36,15 @@
 
     <body>
         <header class="header">
-            <nav class="home">
-                <a href="/youtube.com" id="home-link">YT Local</a>
+            {% set current_path = request.path %}
+            <nav class="home site-nav">
+                <a href="/youtube.com" id="home-link" class="site-brand">YT Local</a>
+                <div class="site-links">
+                    <a href="/youtube.com/playlists" class="{{ 'is-active' if current_path.startswith('/playlists') else '' }}">Local playlists</a>
+                    <a href="/youtube.com/subscriptions" class="{{ 'is-active' if current_path.startswith('/subscriptions') else '' }}">Subscriptions</a>
+                    <a href="/youtube.com/subscription_manager" class="{{ 'is-active' if current_path.startswith('/subscription_manager') else '' }}">Subscription Manager</a>
+                    <a href="/youtube.com/settings" class="{{ 'is-active' if current_path.startswith('/settings') else '' }}">Settings</a>
+                </div>
             </nav>
             <form class="form" id="site-search" action="/youtube.com/results" autocomplete="off">
                 <input type="search" name="search_query" class="search-box" value="{{ search_box_value }}" autocomplete="off" autocapitalize="off" spellcheck="false"
