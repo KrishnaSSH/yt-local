@@ -1,0 +1,22 @@
+:root {
+    --background:           #282828;
+    --text:                 #ebdbb2;
+    --secondary-hover:      #3c3836;
+    --secondary-focus:      #282828;
+    --secondary-inverse:    #fbf1c7;
+    --primary-background:   #3c3836;
+    --secondary-background: #3c3836;
+    --thumb-background:     #3c3836;
+    --link:                 #83a598;
+    --link-visited:         #b16286;
+    --border-bg:            #504945;
+    --border-bg-settings:   #504945;
+    --border-bg-license:    #504945;
+    --buttom:               #282828;
+    --buttom-text:          #ebdbb2;
+    --button-border:        #504945;
+    --buttom-hover:         #3c3836;
+    --search-text:          #ebdbb2;
+    --time-background:      #3c3836;
+    --time-text:            #ebdbb2;
+}

@@ -43,7 +43,7 @@ html {
     z-index: 20;
     background: var(--background);
     border: 1px solid var(--border-bg, #444);
-    border-radius: 6px;
+    border-radius: 0;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     max-height: 320px;
     overflow-y: auto;
